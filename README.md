@@ -52,12 +52,13 @@ erDiagram
 project-vd1/
 ├── .env                                    # Biến môi trường kết nối DB webst4 & SERVER_PORT
 ├── .gitignore                              # Loại trừ .env, target/, IDE files
-├── pom.xml                                 # Maven: Spring Boot 4.2.0 (4.2.x GA mới nhất), MapStruct 1.6.3, Lombok
+├── pom.xml                                 # Maven: Spring Boot 4.2.0 (Java 21 LTS), MapStruct 1.6.3, Lombok
 ├── README.md                               # Báo cáo thiết kế & checklist chức năng
 └── src/main/
     ├── java/vn/iotstar/
     │   ├── ProjectVd1Application.java        # Entry point Spring Boot
     │   ├── config/
+    │   │   ├── BrowserLauncher.java        # Tự động mở trình duyệt khi app khởi động xong
     │   │   ├── DataInitializer.java        # CommandLineRunner seed roles & admin mẫu
     │   │   ├── EncodingConfig.java         # CharacterEncodingFilter UTF-8
     │   │   └── SecurityConfig.java         # Cấu hình Spring Security 7 (BCrypt, formLogin, logout)
@@ -106,7 +107,7 @@ project-vd1/
    ```bash
    mvn spring-boot:run
    ```
-3. Truy cập `http://localhost:8080/login`.
+3. Trình duyệt mặc định sẽ **tự động mở** tại `http://localhost:8080/login` ngay sau khi ứng dụng khởi động xong (thông qua `BrowserLauncher`).
 
 ---
 
