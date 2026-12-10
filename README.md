@@ -12,13 +12,13 @@ erDiagram
     ROLES ||--o{ USERS : "has"
     ROLES {
         bigint id PK "IDENTITY"
-        varchar(30) name UK "NOT NULL (USER, ADMIN)"
+        varchar name UK "NOT NULL (USER, ADMIN)"
     }
     USERS {
         bigint id PK "IDENTITY"
-        varchar(120) email UK "NOT NULL"
-        varchar(150) password "NOT NULL (BCrypt)"
-        nvarchar(120) full_name "NOT NULL"
+        varchar email UK "NOT NULL"
+        varchar password "NOT NULL (BCrypt)"
+        nvarchar full_name "NOT NULL"
         bit enabled "NOT NULL"
         datetime2 created_at "NOT NULL"
         bigint role_id FK "NOT NULL -> roles(id)"
@@ -52,7 +52,7 @@ erDiagram
 project-vd1/
 ├── .env                                    # Biến môi trường kết nối DB webst4 & SERVER_PORT
 ├── .gitignore                              # Loại trừ .env, target/, IDE files
-├── pom.xml                                 # Maven: Spring Boot 4.2.0, MapStruct 1.6.3, Lombok
+├── pom.xml                                 # Maven: Spring Boot 4.2.0 (4.2.x GA mới nhất), MapStruct 1.6.3, Lombok
 ├── README.md                               # Báo cáo thiết kế & checklist chức năng
 └── src/main/
     ├── java/vn/iotstar/
@@ -101,7 +101,7 @@ project-vd1/
 - **Tài khoản Admin:** `trungnh@hcmute.edu.vn` / `123456` (`enabled = true`, role `ADMIN`)
 
 ### Cấu hình `.env` & Khởi chạy
-1. Cập nhật thông tin đăng nhập SQL Server (`DB_USERNAME`, `DB_PASSWORD`, hoặc `integratedSecurity=true`) trong `project-vd1/.env`.
+1. Kết nối tới SQL Server Instance `MSI\MSSQLSERVER01` (hoặc `localhost` nếu dùng default instance), database **`webst4`**. Cập nhật thông tin đăng nhập SQL Server (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, hoặc `integratedSecurity=true`) trong `project-vd1/.env`.
 2. Chạy ứng dụng:
    ```bash
    mvn spring-boot:run
