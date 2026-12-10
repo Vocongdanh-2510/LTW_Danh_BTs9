@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Trang chủ')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+    <div class="panel">
+        <h1>Home</h1>
+        <p sec:authorize="isAuthenticated()">
+            Xin chào <strong sec:authentication="name">user</strong>!
+        </p>
+        <p sec:authorize="!isAuthenticated()">
+            Chào mừng đến với IOTSTAR SHOP. Vui lòng <a th:href="@{/login}">đăng nhập</a>.
+        </p>
+    </div>
+</main>
+</body>
+</html>
